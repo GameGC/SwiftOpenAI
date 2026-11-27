@@ -129,20 +129,28 @@ extension OpenAIRealtimeSessionConfiguration {
         /// not a precise record of what the model heard.
         public let transcription: InputAudioTranscription?
 
+        /// Turn detection (server VAD or semantic VAD).
+        /// In the GA Realtime API this lives at `session.audio.input.turn_detection`.
+        /// Omitted from the payload when `nil`.
+        public let turnDetection: TurnDetection?
+
         public init(
             format: AudioFormatConfig? = nil,
             noiseReduction: NoiseReduction? = nil,
-            transcription: InputAudioTranscription? = nil
+            transcription: InputAudioTranscription? = nil,
+            turnDetection: TurnDetection? = nil
         ) {
             self.format = format
             self.noiseReduction = noiseReduction
             self.transcription = transcription
+            self.turnDetection = turnDetection
         }
 
         private enum CodingKeys: String, CodingKey {
             case format
             case noiseReduction = "noise_reduction"
             case transcription
+            case turnDetection = "turn_detection"
         }
     }
 }
